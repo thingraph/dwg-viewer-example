@@ -1,0 +1,76 @@
+name: Bug report
+description: A drawing or model doesn't open, looks wrong, is slow, or a feature doesn't work.
+labels: ["bug", "triage"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for taking the time to report this. Issues with a sample file are usually fixed first.
+              **Issues are public.** If the drawing can't be shared, email it to thingraph@outlook.com instead
+              (mention this issue), or remove the confidential parts first.
+    - type: dropdown
+      id: product
+      attributes:
+          label: Where does it happen?
+          options:
+              - SDK (@x-viewer/core, plugins, element, react, ...)
+              - Online viewer (cad.thingraph.site / dwg.thingraph.site)
+              - VS Code extension "DWG Viewer"
+              - VS Code extension "CAD Viewer"
+              - Google Drive app (drive.thingraph.site)
+              - Other
+      validations:
+          required: true
+    - type: dropdown
+      id: format
+      attributes:
+          label: File type
+          options:
+              - DWG
+              - DXF
+              - PDF
+              - 3D (glTF/GLB, IFC, OBJ, FBX, STL, STEP, ...)
+              - Not file specific
+      validations:
+          required: true
+    - type: textarea
+      id: what
+      attributes:
+          label: What happened, and what did you expect?
+          description: A screenshot from AutoCAD (or another viewer) next to ours helps a lot.
+          placeholder: |
+              The table in the title block is empty. In AutoCAD it shows the room list.
+      validations:
+          required: true
+    - type: textarea
+      id: file
+      attributes:
+          label: Sample file
+          description: |
+              Drag the file here. GitHub doesn't accept .dwg/.dxf directly, **zip it first** (up to 25 MB).
+              Larger files: a download link. Can't share it: see the note at the top.
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+          placeholder: |
+              1. Open the file in ...
+              2. Zoom to ...
+              3. ...
+    - type: input
+      id: version
+      attributes:
+          label: Version
+          description: npm package version (`npm ls @x-viewer/core`) or extension version.
+          placeholder: "@x-viewer/core 0.21.24"
+    - type: input
+      id: env
+      attributes:
+          label: Browser / VS Code version and OS
+          placeholder: Chrome 131, Windows 11
+    - type: textarea
+      id: console
+      attributes:
+          label: Errors in the console
+          description: Browser DevTools console (F12), or in VS Code "Help → Toggle Developer Tools".
+          render: text

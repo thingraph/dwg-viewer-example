@@ -10,8 +10,6 @@
         user-scalable=no">
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" type="text/css" href="./global.css">
-    <link rel="stylesheet" type="text/css" href="./iconfont/iconfont.css" />
-    <link rel="stylesheet" type="text/css" href="./iconfont/iconfont2.css" />
 
     <style>
         #app {
@@ -106,8 +104,8 @@
             const isDevEnv = false;
             const resolvePath = (pkgName) =>
                 isDevEnv
-                    ? `../packages/${pkgName}/dist/index.esm.js`
-                    : `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/index.esm.js`;
+                    ? `../packages/${pkgName}/dist/browser/index.js`
+                    : `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/browser/index.js`;
 
             const corePath = resolvePath("core");
             const pluginsPath = resolvePath("plugins");
@@ -117,6 +115,9 @@
             importMap.type = "importmap";
             importMap.textContent = JSON.stringify({
                 imports: {
+                    "three": isDevEnv ? "../node_modules/three/build/three.module.js" : "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+                    "three/": isDevEnv ? "../node_modules/three/" : "https://cdn.jsdelivr.net/npm/three@0.184.0/",
+                    "@x-viewer/dwg": resolvePath("dwg"),
                     "@x-viewer/core": corePath,
                     "@x-viewer/plugins": pluginsPath,
                     "@x-viewer/ui": uiPath,
@@ -144,6 +145,8 @@
             StatsPlugin,
             ToolbarMenuId,
         } from "@x-viewer/plugins";
+        import { enableDwgSupport } from "@x-viewer/dwg";
+        enableDwgSupport(); // DWG files are read by @x-viewer/dwg, loaded on first use
 
         const models = [{
             modelId: "dxf_0",
@@ -158,7 +161,7 @@
             merge: true,
             visible: true,
         }];
-        const language = "en"; // "en" or "zh"
+        const language = "en"; // "en" | "zh" — viewer only; use viewer.setLanguage() at runtime
         const viewerCfg = {
             containerId: "myCanvas",
             language,
@@ -167,9 +170,9 @@
             enableLayoutBar: true,
         };
         const viewer = new Viewer2d(viewerCfg);
-        // const fontFiles = ["libs/fonts/Microsoft_YaHei_Regular.typeface.json"];
-        const fontFiles = ["./libs/fonts/simplex.shx", "./libs/fonts/hztxt.shx", "./libs/fonts/arial.ttf", "./libs/fonts/Microsoft_YaHei.ttf"];
-        // const fontFiles = ["libs/fonts/Microsoft_YaHei.ttf", "libs/fonts/arial.ttf"];
+        // const fontFiles = ["libs/fonts/NotoSansSC-Regular.otf"];
+        const fontFiles = ["./libs/fonts/hershey-simplex.shx", "./libs/fonts/LiberationSans-Regular.ttf", "./libs/fonts/NotoSansSC-Regular.otf"];
+        // const fontFiles = ["libs/fonts/NotoSansSC-Regular.otf", "libs/fonts/LiberationSans-Regular.ttf"];
         await viewer.setFont(fontFiles);
 
         window.viewer = viewer;
@@ -211,7 +214,7 @@
         new Settings2dPlugin(viewer, { visible: false });
         new StatsPlugin(viewer);
         const hotpointPlugin = new HotpointPlugin(viewer);
-        window.toolbarPlugin = new Viewer2dToolbarPlugin(viewer, { menuConfig, language });
+        window.toolbarPlugin = new Viewer2dToolbarPlugin(viewer, { menuConfig });
 
         let counter = 0; // to indicate how many models are loading
         models.forEach((modelCfg) => {

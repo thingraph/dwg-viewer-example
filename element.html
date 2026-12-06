@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <style>
+        body {
+            margin: 0;
+            font: 14px system-ui, sans-serif;
+        }
+
+        header {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            padding: 8px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        x-viewer {
+            height: calc(100vh - 49px);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <label>File
+            <select id="file">
+                <option value="./models/dxf/dxf_0.dxf">DXF</option>
+                <option value="./models/dwg/dwg_1.dwg">DWG</option>
+                <option value="./models/pdf/Inventor-203-054.pdf">PDF</option>
+            </select>
+        </label>
+        <label>or open a local file <input id="local" type="file" accept=".dwg,.dxf,.pdf,.glb,.gltf,.obj,.stl" /></label>
+        <span id="status"></span>
+    </header>
+
+    <!-- One tag: the 2D or 3D viewer, toolbar, measurement and markup tools are created from the file type -->
+    <x-viewer
+        src="./models/dxf/dxf_0.dxf"
+        fonts="./libs/fonts/hershey-simplex.shx,./libs/fonts/LiberationSans-Regular.ttf,./libs/fonts/NotoSansSC-Regular.otf"
+        pdfjs-url="./libs/pdf/pdf.min.js"
+        pdf-worker-url="./libs/pdf/pdf.worker.min.js"
+    ></x-viewer>
+
+    <script>
+        // Auto-detect environment and set import map for x-viewer packages
+        (function () {
+            const wl = window.location;
+            const isDevEnv = false;
+            const resolvePath = (pkgName) =>
+                isDevEnv
+                    ? `../packages/${pkgName}/dist/browser/index.js`
+                    : `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/browser/index.js`;
+            const importMap = document.createElement("script");
+            importMap.type = "importmap";
+            importMap.textContent = JSON.stringify({
+                imports: {
+                    "three": isDevEnv ? "../node_modules/three/build/three.module.js" : "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+                    "@x-viewer/core": resolvePath("core"),
+                    "@x-viewer/plugins": resolvePath("plugins"),
+                    "@x-viewer/ui": resolvePath("ui"),
+                    "@x-viewer/dwg": resolvePath("dwg"),
+                    "@x-viewer/element": resolvePath("element"),
+                },
+            });
+            document.head.appendChild(importMap);
+        })();
+    </script>
+    <script type="module">
+        import "@x-viewer/element";
+        import { enableDwgSupport } from "@x-viewer/dwg";
+        enableDwgSupport(); // DWG files are read by @x-viewer/dwg, loaded on first use
+
+        const viewer = document.querySelector("x-viewer");
+        const status = document.getElementById("status");
+        viewer.addEventListener("progress", (e) => (status.textContent = `Loading ${Math.round((e.detail.loaded * 100) / e.detail.total)}%`));
+        viewer.addEventListener("load", () => {
+            status.textContent = "Loaded";
+            console.log(`[Demo] Loaded model ${viewer.src}`);
+        });
+        viewer.addEventListener("error", (e) => (status.textContent = `Failed: ${e.detail.error}`));
+
+        document.getElementById("file").addEventListener("change", (e) => {
+            viewer.removeAttribute("format");
+            viewer.src = e.target.value;
+        });
+        document.getElementById("local").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                // blob URLs have no file extension, so tell the viewer the format
+                viewer.format = file.name.split(".").pop().toLowerCase();
+                viewer.src = URL.createObjectURL(file);
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+name: Feature request
+description: Something x-viewer should support.
+labels: ["enhancement"]
+body:
+    - type: textarea
+      id: problem
+      attributes:
+          label: What are you trying to do?
+          description: The task or workflow, not only the feature. "Our site team needs to ..." helps us get it right.
+      validations:
+          required: true
+    - type: textarea
+      id: solution
+      attributes:
+          label: What would help?
+    - type: dropdown
+      id: product
+      attributes:
+          label: For which product?
+          multiple: true
+          options:
+              - SDK
+              - Online viewer
+              - VS Code extension
+              - Google Drive app
+              - Drawing comparison
+    - type: textarea
+      id: context
+      attributes:
+          label: Anything else
+          description: Sample files, screenshots, links to how other tools do it.

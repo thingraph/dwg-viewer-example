@@ -1,4 +1,36 @@
-User-agent: *
-Allow: /
-Sitemap: https://dwg.thingraph.site/sitemap.xml
-Contact: mailto:thingraph@outlook.com
+# x-viewer – DWG / DXF / PDF Browser Viewer Examples
+
+## Summary
+
+Live browser-based examples for the **x-viewer** WebGL SDK (`@x-viewer/core`, `@x-viewer/plugins`, `@x-viewer/dwg`, `@x-viewer/element`, `@x-viewer/react`). View, measure, and annotate **DWG, DXF, and PDF** drawings directly in the browser using Three.js — all parsing and rendering runs locally on the user's device.
+
+## Live Demo Site
+
+https://dwg.thingraph.site/
+
+## Live Demo Pages
+
+- [Index / All Examples](https://dwg.thingraph.site/)
+- [Web Component (<x-viewer>)](https://dwg.thingraph.site/element.html)
+- [Upload local DWG / DXF / PDF](https://dwg.thingraph.site/upload_dxf.html)
+- [DWG / DXF JSON structure viewer](https://dwg.thingraph.site/dwg_json_viewer.html)
+- [DWG example 0](https://dwg.thingraph.site/dwg_0.html)
+- [DWG example 1](https://dwg.thingraph.site/dwg_1.html)
+- [DWG example 2](https://dwg.thingraph.site/dwg_2.html)
+- [DXF example 0](https://dwg.thingraph.site/dxf_0.html)
+- [DXF example 1](https://dwg.thingraph.site/dxf_1.html)
+- [DXF example 2](https://dwg.thingraph.site/dxf_2.html)
+- [PDF viewer](https://dwg.thingraph.site/pdf_1.html)
+
+## Packages & Licensing
+
+- `@x-viewer/core`: Proprietary (free for commercial use, closed source)
+- `@x-viewer/plugins`, `@x-viewer/ui`, `@x-viewer/element`, `@x-viewer/react`, `@x-viewer/builder`, `@x-viewer/editor`: MIT
+- `@x-viewer/dwg`: GPL-3.0-or-later or Commercial (commercial DWG parsing powered by MLightCAD `@mlightcad/dwg-converter`; see `DWG-LICENSE.md`)
+- `@x-viewer/compare`: Commercial (private preview, not yet published to npm)
+
+## Links & Contact
+
+- Website: https://www.thingraph.site/
+- Repository & Issues: https://github.com/thingraph/dwg-viewer-example
+- Contact: thingraph@outlook.com

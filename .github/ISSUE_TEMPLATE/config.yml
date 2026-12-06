@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+    - name: Question or idea
+      url: https://github.com/thingraph/dwg-viewer-example/discussions
+      about: How do I ...? Ideas and show-and-tell. Answers help the next person, too.
+    - name: Drawing that must stay private / commercial license
+      url: mailto:thingraph@outlook.com
+      about: Email us when the file can't be public, or for commercial licenses and support.
+    - name: Security vulnerability
+      url: https://github.com/thingraph/dwg-viewer-example/security/advisories/new
+      about: Please report security issues privately, not in a public issue.

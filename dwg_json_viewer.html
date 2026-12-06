@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./favicon.ico" />
     <title>Dwg Database JSON Viewer</title>
     <style>
         #fileInfo1:empty, #fileInfo2:empty {
@@ -104,8 +105,8 @@
             // Set import map for x-viewer/core
             const resolvePath = (pkgName) =>
                 isDevEnv
-                    ? `../packages/${pkgName}/dist/index.esm.js`
-                    : `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/index.esm.js`;
+                    ? `../packages/${pkgName}/dist/browser/index.js`
+                    : `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/browser/index.js`;
 
             const corePath = resolvePath("core");
 
@@ -113,6 +114,9 @@
             importMap.type = 'importmap';
             importMap.textContent = JSON.stringify({
                 imports: {
+                    "three": isDevEnv ? "../node_modules/three/build/three.module.js" : "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+                    "three/": isDevEnv ? "../node_modules/three/" : "https://cdn.jsdelivr.net/npm/three@0.184.0/",
+                    "@x-viewer/dwg": resolvePath("dwg"),
                     "@x-viewer/core": corePath
                 }
             });
@@ -121,6 +125,8 @@
     </script>
     <script type="module">
         import { DxfParser, VERSION, LIBREDWG_WEB_VERSION } from "@x-viewer/core";
+        import { enableDwgSupport } from "@x-viewer/dwg";
+        enableDwgSupport(); // DWG files are read by @x-viewer/dwg, loaded on first use
 
         // Initialize function that will be called after JSONEditor is loaded
         window.initJsonViewerModule = function() {
@@ -177,28 +183,25 @@
                         let codepage;
                         let stats = { unknownEntityCount: "" };
                         const parser = new DxfParser();
-                        {
-                            const result = await parser.libredwgConvertExAsync(fileContent);
-                            jsonEditor1.set(result.database);
-                            version = result.version;
-                            codepage = result.codepage;
-                            stats = result.stats;
-                        }
 
-                        {
-                            // Full x-viewer IDxf conversion (loads libredwg on demand via parseAsync)
-                            const result = await parser.parseAsync(fileContent);
-                            jsonEditor2.set({
-                                tables: result.tables,
-                                objects: result.objects,
-                                header: result.header,
-                                entities: result.entities,
-                                classes: result.classes,
-                                blocks: result.blocks,
-                            });
-                            version = version || result.header["$ACADVER"];
-                            codepage = codepage || result.header["$DWGCODEPAGE"];
-                        }
+                        const result = await parser.libredwgConvertExAsync(fileContent);
+                        jsonEditor1.set(result.database);
+                        version = result.version;
+                        codepage = result.codepage;
+                        stats = result.stats;
+
+                        // Full x-viewer IDxf conversion (loads libredwg on demand via parseAsync)
+                        // const result = await parser.parseAsync(fileContent);
+                        const result2 = parser.parseDwgDb(result.database, version, codepage);
+                        jsonEditor2.set({
+                            tables: result2.tables,
+                            objects: result2.objects,
+                            header: result2.header,
+                            entities: result2.entities,
+                            classes: result2.classes,
+                            blocks: result2.blocks,
+                        });
+
                         printFileInfo1(version, codepage, stats);
                     }
 
