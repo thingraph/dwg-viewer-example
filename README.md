@@ -135,10 +135,10 @@ For details on Thingraph's commercial DWG parsing license (powered by MLightCAD 
 
 ## Feedback and support
 
-- **Bug?** [Open an issue](https://github.com/thingraph/dwg-viewer-example/issues/new/choose) with the drawing
+- **Bug?** [Open an issue](https://github.com/thingraph1/dwg-viewer-example/issues/new/choose) with the drawing
   (zip it, GitHub doesn't accept `.dwg`/`.dxf` directly) and a screenshot of how it should look.
   This is the place for the SDK, the online viewers, and the VS Code extensions.
-- **Question or idea?** [Discussions](https://github.com/thingraph/dwg-viewer-example/discussions)
+- **Question or idea?** [Discussions](https://github.com/thingraph1/dwg-viewer-example/discussions)
 - **Drawing can't be public, or commercial license?** [thingraph@outlook.com](mailto:thingraph@outlook.com)
-- **Security issue?** [Report it privately](https://github.com/thingraph/dwg-viewer-example/security/advisories/new)
+- **Security issue?** [Report it privately](https://github.com/thingraph1/dwg-viewer-example/security/advisories/new)
 - **Website:** [www.thingraph.site](https://www.thingraph.site/)
